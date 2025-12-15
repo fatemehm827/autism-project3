@@ -1,0 +1,389 @@
+/* استایل کلی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* هدر */
+.header {
+    background: linear-gradient(to right, #4b6cb7, #182848);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-bottom: 5px solid #ff9a3c;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: #ff9a3c;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.warning-box {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-right: 5px solid #ff9a3c;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.warning-box i {
+    color: #ff9a3c;
+}
+
+/* محتویات اصلی */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eaeaea;
+}
+
+.card h2 {
+    color: #182848;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h2 i {
+    color: #4b6cb7;
+}
+
+/* بخش آپلود */
+.upload-area {
+    border: 3px dashed #4b6cb7;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    background-color: #f8fafd;
+}
+
+.upload-area:hover {
+    background-color: #eef2ff;
+    border-color: #182848;
+}
+
+.upload-area i {
+    font-size: 3rem;
+    color: #4b6cb7;
+    margin-bottom: 15px;
+}
+
+.upload-area p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.file-types {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.btn {
+    background: linear-gradient(to right, #4b6cb7, #182848);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(75, 108, 183, 0.3);
+}
+
+.btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.analyze-btn {
+    background: linear-gradient(to right, #ff9a3c, #ff6f3c);
+    margin-top: 20px;
+}
+
+/* پیش‌نمایش تصویر */
+.preview-container {
+    margin-top: 25px;
+    display: none;
+}
+
+.preview-container.show {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.preview-container h3 {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.image-preview {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.image-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #4b6cb7;
+}
+
+.image-info {
+    flex: 1;
+}
+
+.image-info p {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+/* بخش نتایج */
+.result-placeholder {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+}
+
+.result-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+.result-content {
+    display: none;
+}
+
+.result-content.show {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.confidence-badge {
+    background: linear-gradient(to right, #4b6cb7, #182848);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.confidence-badge span {
+    font-weight: bold;
+}
+
+.prediction-box {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.prediction-label {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.prediction-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* متر احتمال */
+.probability-meter {
+    margin-bottom: 25px;
+}
+
+.meter-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.meter-bar {
+    height: 25px;
+    background-color: #eee;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 12px;
+    width: 0%;
+    transition: width 1s ease;
+}
+
+#meterFillNormal {
+    background: linear-gradient(to right, #56ab2f, #a8e063);
+}
+
+#meterFillAutism {
+    background: linear-gradient(to right, #ff9a3c, #ff6f3c);
+}
+
+.additional-info {
+    background-color: #f0f7ff;
+    padding: 20px;
+    border-radius: 10px;
+    border-right: 5px solid #4b6cb7;
+    margin-bottom: 25px;
+}
+
+.additional-info h4 {
+    color: #182848;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.secondary-btn {
+    background: linear-gradient(to right, #6c757d, #495057);
+}
+
+/* فوتر */
+.footer {
+    background-color: #182848;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin-bottom: 8px;
+    opacity: 0.8;
+}
+
+/* لودر */
+.loader {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+.loader.show {
+    display: block;
+}
+
+.spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #4b6cb7;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
